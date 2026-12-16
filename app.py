@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask, render_template, request, redirect, url_for, session
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
@@ -9,7 +11,10 @@ import random
 # App Config
 # ----------------------------
 app = Flask(__name__)
-app.config['SECRET_KEY'] = "prepgen_secret_key"
+app.config['SECRET_KEY'] = os.environ.get(
+    'SECRET_KEY',
+    'dev-only-secret-change-this'
+)
 app.config['SQLALCHEMY_DATABASE_URI'] = "sqlite:///prepgen.db"
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
